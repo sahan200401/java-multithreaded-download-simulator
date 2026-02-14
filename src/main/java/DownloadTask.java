@@ -1,27 +1,38 @@
-public class DownloadTask implements Runnable{
-    private String fileName;
-    private int fileSize;
-    private boolean paused;
-    private  int download;
-    private boolean finished;
+public class DownloadTask implements Runnable {
 
-    public DownloadTask(String fileName, int fileSize, boolean paused, int download, boolean finished) {
+    private String fileName;
+    private int fileSize; // in MB
+
+    public DownloadTask(String fileName, int fileSize) {
         this.fileName = fileName;
         this.fileSize = fileSize;
-        this.paused = false;
-        this.download = 0;
-        this.finished = false;
     }
-
 
     @Override
     public void run() {
-        System.out.println("file start downloading........." + fileName);
 
-        while( download < fileSize && !Thread.currentThread().isInterrupted()){
-            synchronized(this){
-                while(paused){}
+        System.out.println(fileName + " started downloading...");
+
+        int downloaded = 0;
+
+        while (downloaded < fileSize) {
+
+            downloaded += 10; // Download 10MB each step
+
+            if (downloaded > fileSize) {
+                downloaded = fileSize;
+            }
+
+            int progress = (downloaded * 100) / fileSize;
+            System.out.println(fileName + " : " + progress + "%");
+
+            try {
+                Thread.sleep(500); // wait 0.5 seconds
+            } catch (InterruptedException e) {
+                System.out.println("Download interrupted");
             }
         }
+
+        System.out.println(fileName + " Download Completed!");
     }
 }
