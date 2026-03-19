@@ -10,39 +10,104 @@
 
 <div class="container">
     <header>
-        <h1>🚀 Multi-Threaded Download Manager</h1>
-        <p>Real-time download simulation with Java backend</p>
+        <div class="header-content">
+            <h1>🚀 Multi-Threaded Download Manager</h1>
+            <p class="subtitle">Real-time download simulation with Java backend</p>
+        </div>
+        <div class="header-decoration"></div>
     </header>
 
     <div class="controls">
-        <button id="pauseBtn" class="btn btn-pause">⏸️ Pause All</button>
-        <button id="resumeBtn" class="btn btn-resume">▶️ Resume All</button>
-        <button id="addBtn" class="btn btn-add">➕ Add Download</button>
+        <button id="pauseBtn" class="btn btn-pause">
+            <span class="btn-icon">⏸️</span>
+            <span class="btn-text">Pause All</span>
+        </button>
+        <button id="resumeBtn" class="btn btn-resume">
+            <span class="btn-icon">▶️</span>
+            <span class="btn-text">Resume All</span>
+        </button>
+        <button id="addBtn" class="btn btn-add">
+            <span class="btn-icon">➕</span>
+            <span class="btn-text">Add Download</span>
+        </button>
     </div>
 
-    <div id="downloads" class="downloads"></div>
+    <main>
+        <div class="downloads-header">
+            <h2>📥 Active Downloads</h2>
+            <div class="download-filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="downloading">Downloading</button>
+                <button class="filter-btn" data-filter="completed">Completed</button>
+            </div>
+        </div>
+        <div id="downloads" class="downloads">
+            <div class="empty-state">
+                <div class="empty-icon">📭</div>
+                <p>No downloads yet. Click "Add Download" to start!</p>
+            </div>
+        </div>
+    </main>
 
-    <div class="stats">
-        <div class="stat-item">
-            <span class="stat-label">Total Downloads:</span>
-            <span id="totalCount" class="stat-value">0</span>
+    <footer>
+        <div class="stats">
+            <div class="stat-item">
+                <span class="stat-label">Total Downloads</span>
+                <span id="totalCount" class="stat-value">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">In Progress</span>
+                <span id="progressCount" class="stat-value">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Completed</span>
+                <span id="completedCount" class="stat-value">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Total Size</span>
+                <span id="totalSize" class="stat-value">0 MB</span>
+            </div>
         </div>
-        <div class="stat-item">
-            <span class="stat-label">Completed:</span>
-            <span id="completedCount" class="stat-value">0</span>
-        </div>
-    </div>
+    </footer>
 </div>
 
-<!-- Modal -->
+<!-- Enhanced Modal -->
 <div id="modal" class="modal hidden">
+    <div class="modal-backdrop" onclick="closeModal()"></div>
     <div class="modal-content">
-        <h2>Add New Download</h2>
-        <input type="text" id="fileNameInput" placeholder="File name">
-        <input type="number" id="fileSizeInput" placeholder="File size (MB)">
-        <div class="modal-buttons">
-            <button id="confirmAdd" class="btn btn-primary">Add</button>
-            <button id="cancelAdd" class="btn btn-secondary">Cancel</button>
+        <div class="modal-header">
+            <h2>📥 Add New Download</h2>
+            <button class="modal-close" onclick="closeModal()">✕</button>
+        </div>
+        <div class="modal-body">
+            <div class="input-group">
+                <label for="fileNameInput">File Name</label>
+                <input type="text" id="fileNameInput" placeholder="example.zip" required>
+            </div>
+            <div class="input-group">
+                <label for="fileSizeInput">File Size (MB)</label>
+                <input type="number" id="fileSizeInput" placeholder="100" min="1" max="10000" required>
+            </div>
+            <div class="input-group">
+                <label for="threadCountInput">Thread Count</label>
+                <select id="threadCountInput">
+                    <option value="1">1 Thread</option>
+                    <option value="2">2 Threads</option>
+                    <option value="4" selected>4 Threads</option>
+                    <option value="8">8 Threads</option>
+                    <option value="16">16 Threads</option>
+                </select>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button id="confirmAdd" class="btn btn-primary">
+                <span class="btn-icon">✓</span>
+                <span class="btn-text">Add Download</span>
+            </button>
+            <button id="cancelAdd" class="btn btn-secondary" onclick="closeModal()">
+                <span class="btn-icon">✕</span>
+                <span class="btn-text">Cancel</span>
+            </button>
         </div>
     </div>
 </div>
